@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phonemic restoration · Listening demo</title>
+  <style>
+    :root { color-scheme: light; font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #1e3430; background: #faf8f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(38rem, 100%); margin: clamp(2rem, 9vh, 6rem) auto; padding: 0 1.5rem; }
+    h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 1.25rem; }
+    p, summary { font-size: 1.1rem; line-height: 1.55; }
+    audio { display: block; width: 100%; margin: 1.5rem 0 .6rem; }
+    a, summary { color: #105b4d; }
+    details { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid #bac7bd; }
+    summary { cursor: pointer; font-weight: 650; }
+    :focus-visible { outline: 3px solid #166b92; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Phonemic restoration</h1>
+    <p>Put on headphones and listen once. Focus on the last word of each sentence. Did the word sound complete? Where did you hear the hiss?</p>
+    <audio controls preload="metadata" aria-label="Two listening examples" src="listening-sample.wav"></audio>
+    <a href="listening-sample.wav" download>Download the audio (WAV)</a>
+    <details>
+      <summary>Reveal what was in the recordings</summary>
+      <p><strong>First sentence, the archer.</strong> In “target,” static replaced the middle /g/, the hard sound at the start of “go.” If you heard the word as complete, you may have perceived a sound that was missing from the recording.</p>
+      <p><strong>Second sentence, the king.</strong> In “goblet,” static played over the final /t/. The recording still contains the speaker’s /t/ underneath the hiss.</p>
+    </details>
+  </main>
+</body>
+</html>

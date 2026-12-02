@@ -1,0 +1,90 @@
+/* The approved participant tutorial occupies its own page between sound check and practice. */
+body:has(.express-tutorial) { background: #f7f8f2; }
+body:has(.express-tutorial) #jspsych-progressbar-container { display: none; }
+.jspsych-content.express-tutorial {
+  width: 100%; max-width: none; margin: 0 auto auto; text-align: left; line-height: normal;
+  font: 16px/normal -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #193b34;
+  *, *::before, *::after { box-sizing: border-box; }
+  main { max-width: 1020px; margin: 0 auto; padding: 22px 38px 18px; }
+  h1,h2,h3,p,figure { margin: 0; }
+  h1 { font-size: 40px; line-height: 1.08; font-weight: 690; letter-spacing: -1.45px; }
+  .intro { font-size: 18px; line-height: 1.44; margin-top: 7px; color: #324e45; }
+  figure { margin-top: 15px; border: 1px solid #becdc2; border-radius: 13px; background: #fcfdf8; overflow: hidden; }
+  figcaption { display: flex; align-items: center; gap: 17px; background: #edf2e9; border-bottom: 1px solid #cbd6ca; padding: 11px 20px; }
+  .sample { font: 600 30px/1.18 Georgia,serif; letter-spacing: -.7px; }
+  .sample mark { background: #ffdb96; color: inherit; border-radius: 3px; text-decoration: underline; text-underline-offset: 4px; }
+  figcaption p { font-size: 15px; line-height: 1.4; color: #3a5149; }
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; }
+  .case { padding: 14px 20px 17px; }
+  .case + .case { border-left: 1px solid #ced8ce; }
+  .case h3 { font-size: 21px; line-height: 1.22; letter-spacing: -.5px; }
+  .case p { font-size: 16px; line-height: 1.38; color: #38534a; margin: 5px 0 12px; min-height: 44px; max-width: 34ch; }
+  .tracks { display: grid; grid-template-columns: 41px 1fr; align-items: center; gap: 5px 8px; }
+  .track-title { font-size: 14px; font-weight: 620; color: #405c52; }
+  .timeline { position: relative; display: grid; grid-template-columns: 1fr 29% 1fr; align-items: center; height: 37px; gap: 3px; }
+  .noise-axis { position: absolute; height: 1px; width: 100%; background: #b2bfb0; }
+  .interval { grid-column: 2; background: #ffdb96; height: 100%; display: flex; align-items: center; border-inline: 1px solid #a9762f; border-radius: 3px; overflow: hidden; z-index: 1; }
+  .interval img { width: 100%; height: 29px; display: block; }
+  .voice { height: 40px; }
+  .voice b { display: grid; height: 100%; place-items: center; border-radius: 4px; background: #d9e8d8; color: #254d3c; font: 600 25px/1 Georgia,serif; }
+  .voice .kept { background: #c4dfc9; border: 1px solid #81a98b; }
+  .voice .cut { background: #fcfdf8; border: 1.5px dashed #94a49b; font: 550 14px/1 -apple-system,BlinkMacSystemFont,sans-serif; color: #57695f; }
+  h2 { margin: 15px 0 6px; font-size: 23px; letter-spacing: -.5px; }
+  .question { display: grid; grid-template-columns: 31px 1fr; gap: 11px; padding: 9px 0 10px; align-items: start; }
+  .question+.question { border-top: 1px solid #d8ded4; }
+  .num { display: grid; place-items: center; background: #e4ede3; border-radius: 50%; width: 29px; height: 29px; font-weight: 700; font-size: 15px; }
+  .question h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.27px; }
+  .question p { font-size: 16px; line-height: 1.35; color: #3e554c; margin-top: 3px; }
+  .options { display: flex; gap: 8px; align-items: center; margin-top: 7px; }
+  .options span { border: 1px solid #c9d3c8; border-radius: 5px; color: #29473c; background: #fcfdf9; font-size: 14px; font-weight: 560; padding: 4px 9px; line-height: 1.15; }
+  footer { border-top: 1px solid #c7d0c4; display: flex; align-items: center; justify-content: space-between; padding-top: 12px; margin-top: 2px; }
+  footer p { font-size: 15px; color: #40594c; }
+  footer .jspsych-btn { border: 0; border-radius: 7px; padding: 10px 18px; font: 620 16px/1.25 -apple-system,BlinkMacSystemFont,sans-serif; color: white; background: #215b49; min-width: 0; margin: 0; cursor: pointer; }
+  footer .jspsych-btn:focus-visible { outline: 3px solid #85561f; outline-offset: 3px; }
+  footer .jspsych-btn-group-grid { margin: 0; }
+  .options { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  .jspsych-content.express-tutorial {
+    main { padding: 12px 18px; }
+    h1 { font-size: 30px; }
+    .intro { font-size: 16px; margin-top: 3px; }
+    figure { margin-top: 9px; }
+    figcaption { padding: 6px 12px; gap: 12px; }
+    .sample { font-size: 24px; }
+    .case { padding: 9px 12px; }
+    .case h3 { font-size: 18px; }
+    .case p { font-size: 14px; min-height: 0; margin: 3px 0 7px; }
+    .tracks { grid-template-columns: 32px 1fr; gap: 3px 6px; }
+    .timeline { height: 25px; }
+    .interval img { height: 21px; }
+    .voice b { font-size: 19px; }
+    .voice .cut { font-size: 12px; }
+    h2 { font-size: 20px; margin: 10px 0 5px; }
+    .question { padding: 5px 0; gap: 7px; }
+    .question h3 { font-size: 17px; }
+    .question p { font-size: 14px; }
+    .options { gap: 4px; margin-top: 3px; }
+    .options span { font-size: 13px; padding: 2px 6px; }
+    footer { padding-top: 6px; }
+    footer .jspsych-btn { padding: 7px 12px; }
+  }
+}
+@media (max-height: 585px) {
+  .jspsych-content.express-tutorial {
+    main { padding: 6px 14px; }
+    h1 { font-size: 25px; }
+    .intro { font-size: 13px; line-height: 1.25; }
+    figcaption { padding: 3px 10px; }
+    .case { padding: 7px 10px; }
+    .case p { line-height: 1.23; }
+    .timeline { height: 22px; }
+    h2 { font-size: 18px; margin: 6px 0 2px; }
+    .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .question, .question + .question { border: 0; display: block; }
+    .num { float: left; margin-right: 5px; width: 20px; height: 20px; font-size: 13px; }
+    .question h3 { font-size: 16px; }
+    .question p { line-height: 1.2; }
+  }
+}

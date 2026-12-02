@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Study</title><link rel="stylesheet" href="style.css"><script defer src="desk.js"></script></head>
+<body>
+<header id="bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Listening Study</div>
+<nav aria-label="Researcher controls"><button id="nav-home">Session setup</button><button id="nav-express-results">Express results</button><button id="nav-admin">Admin</button></nav></header>
+<main>
+<section id="home" hidden>
+<h1>Set up a session</h1>
+<label for="class-display">Class display</label>
+<select id="class-display" aria-describedby="display-help"><option value="">Off · participant only</option></select>
+<p class="hint" id="display-help"></p>
+<div role="status" id="connection-status"></div>
+<div class="demo-entry">
+<label for="express-name">Express username</label>
+<input id="express-name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="96" aria-describedby="name-help" placeholder="e.g. Robin">
+<p class="hint" id="name-help">Case-sensitive. Reuse the same username for another attempt.</p>
+<button id="express" type="button" aria-describedby="demo-help">Express demo · 3 min</button>
+<p class="hint" id="demo-help">Two practice clips and seven test clips. Answers are saved on this Mac.</p>
+</div>
+<form id="setup">
+<label for="code">Participant code <small>Optional</small></label>
+<input id="code" autocomplete="off" maxlength="96" aria-describedby="code-help" placeholder="e.g. P001">
+<p class="hint" id="code-help">Leave blank to generate a random ID.</p>
+<label for="list">Counterbalancing list</label><select id="list" aria-describedby="list-help"></select>
+<p class="hint" id="list-help"></p>
+<p class="reminder">Headphones on · volume set · phone silent switch n/a</p>
+<p id="simulation-warning" class="notice" hidden>The next full session or practice run will use simulated answers.</p>
+<div class="actions"><button class="primary" type="submit">Start session</button><button id="practice" type="button">Practice run (not saved)</button></div>
+</form>
+</section>
+<section id="express-results" hidden>
+<h1>Express results</h1>
+<p id="express-empty">No Express answers saved yet.</p>
+<div id="express-controls" hidden>
+<div class="report-filters"><div><label for="result-person">Username</label><select id="result-person"></select></div>
+<div><label for="result-attempt">Attempt</label><select id="result-attempt"></select></div></div>
+<div id="saved-report"></div>
+</div>
+</section>
+<section id="admin" hidden>
+<div class="title-row"><h1>Administration</h1><button id="export" class="primary">Export all data (.zip)</button></div>
+<h2>List balance</h2><p class="hint" id="balance-caption">Completed sessions per list.</p>
+<div id="balance" aria-label="Completed sessions per list"></div>
+<div class="title-row"><h2>Sessions</h2><button id="open">Open data folder</button></div>
+<div class="table-scroll"><table><thead><tr><th>Participant ID</th><th>List</th><th>Started</th><th>Duration</th><th>Status</th><th>Main trials</th></tr></thead><tbody id="sessions"></tbody></table></div>
+<details><summary>Assignment and testing settings</summary>
+<label for="starting">Starting list</label><select id="starting"></select>
+<p class="hint">Ties are resolved in order from this list, wrapping after 18.</p>
+<button id="reset">Reset list counter…</button>
+<label class="check"><input type="checkbox" id="simulate">Simulate next session</label>
+<p class="hint">A simulated session started with Start session saves a CSV and counts toward rotation. Practice saves nothing.</p>
+</details>
+</section>
+<section id="finished" hidden><h1>Thank you, please call the researcher.</h1><button id="return">Researcher · return to setup</button></section>
+<p role="status" aria-live="polite" id="message"></p>
+</main></body></html>

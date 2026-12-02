@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class display · Listening Study</title>
+<link rel="stylesheet" href="class.css"><link rel="stylesheet" href="answer-feedback.css"><script type="module" src="class.js"></script>
+</head>
+<body>
+<header><span>Listening Study</span><span id="stage">Express demo</span></header>
+<main>
+<section id="waiting"><p class="eyebrow">Phonemic restoration</p><h1>Listen to the last word.</h1>
+<p>Did the static cover a sound or replace it?</p><p class="muted">Each recording is revealed after the listener answers both questions.</p></section>
+<section id="card" hidden aria-live="polite">
+<p class="eyebrow">Target word</p><h1 id="word"></h1>
+<h2 id="truth"></h2>
+<figure><figcaption><span>Recorded word</span><strong id="span"></strong></figcaption>
+<canvas id="wave" role="img"></canvas>
+<div class="axis"><span>0 ms</span><span id="end"></span></div></figure>
+<div class="choices"><div><p>What the listener heard</p><strong id="heard"></strong><span id="heard-feedback"></span></div>
+<div><p>Where they placed the static</p><strong id="placed"></strong><span id="placed-feedback"></span></div></div>
+</section>
+</main>
+</body></html>

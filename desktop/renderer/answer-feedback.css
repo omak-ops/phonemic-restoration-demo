@@ -1,0 +1,13 @@
+.answer-feedback {
+  display: table;
+  margin-top: .35em;
+  padding: .2em .55em;
+  border-radius: .25em;
+  font-weight: 650;
+  font-size: .9em;
+  line-height: 1.25;
+  text-align: left;
+}
+.answer-feedback.match { color: #145034; background: #d9efdf; }
+.answer-feedback.different { color: #832b22; background: #f9ded8; }
+.answer-feedback.unsure { color: #454d52; background: #e5e8ea; }

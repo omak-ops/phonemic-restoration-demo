@@ -3,32 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phonemic restoration · Listening demo</title>
+  <meta name="description" content="Listen to an eight-second phonemic restoration illusion, reveal the sound edits, or try the full listening study on your computer.">
+  <title>Phonemic Restoration Listening Study</title>
   <style>
-    :root { color-scheme: light; font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: #1e3430; background: #faf8f2; }
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #1e3430; background: #faf8f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { width: min(38rem, 100%); margin: clamp(2rem, 9vh, 6rem) auto; padding: 0 1.5rem; }
-    h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 1.25rem; }
-    p, summary { font-size: 1.1rem; line-height: 1.55; }
-    audio { display: block; width: 100%; margin: 1.5rem 0 .6rem; }
-    a, summary { color: #105b4d; }
-    details { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid #bac7bd; }
-    summary { cursor: pointer; font-weight: 650; }
+    main { width: min(46rem, 100%); margin: clamp(2rem, 7vh, 4.5rem) auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; text-wrap: balance; }
+    h1 { margin: 0; max-width: 18ch; font-size: clamp(2.55rem, 7vw, 4.1rem); line-height: 1.04; }
+    h2 { margin: 0 0 .65rem; font-size: clamp(1.65rem, 4vw, 2.1rem); line-height: 1.15; }
+    h3 { font-size: 1.1rem; margin: 1.4rem 0 .3rem; }
+    p, li, summary { font-size: 1rem; line-height: 1.6; }
+    p { margin: .4rem 0 .75rem; }
+    header > p { margin: .85rem 0 1.6rem; font-size: 1.18rem; }
+    section { margin: 2rem 0 0; }
+    #sample { background: #eaf1eb; padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid #c6d5ca; border-radius: .8rem; margin-top: 0; }
+    audio { display: block; width: 100%; margin: 1rem 0 .6rem; }
+    details { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px solid #bbcabe; }
+    summary { cursor: pointer; font-weight: 650; color: #105b4d; }
+    details ol { margin-bottom: 0; padding-left: 1.4rem; }
+    li + li { margin-top: .5rem; }
+    a { color: #105b4d; text-underline-offset: .15em; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem 1rem; background: #eeeae1; border-radius: .35rem; }
     :focus-visible { outline: 3px solid #166b92; outline-offset: 3px; }
+    footer { border-top: 1px solid #c6d5ca; padding-top: 1rem; margin-top: 2rem; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Phonemic restoration</h1>
-    <p>Put on headphones and listen once. Focus on the last word of each sentence. Did the word sound complete? Where did you hear the hiss?</p>
-    <audio controls preload="metadata" aria-label="Two listening examples" src="listening-sample.wav"></audio>
-    <a href="listening-sample.wav" download>Download the audio (WAV)</a>
-    <details>
-      <summary>Reveal what was in the recordings</summary>
-      <p><strong>First sentence, the archer.</strong> In “target,” static replaced the middle /g/, the hard sound at the start of “go.” If you heard the word as complete, you may have perceived a sound that was missing from the recording.</p>
-      <p><strong>Second sentence, the king.</strong> In “goblet,” static played over the final /t/. The recording still contains the speaker’s /t/ underneath the hiss.</p>
-    </details>
+    <header>
+      <h1>Phonemic Restoration Listening Study</h1>
+      <p>Can a word sound whole when one of its sounds is missing?</p>
+    </header>
+
+    <section id="sample" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">Listen to the sample WAV</h2>
+      <p>Put on headphones and listen to these two sentences once. Focus on the last word in each. Did it sound complete? Where in the word did you hear the hiss?</p>
+      <audio controls preload="metadata" aria-label="Two-sentence listening sample" src="listening-sample.wav"></audio>
+      <a href="listening-sample.wav" download>Download the sample WAV</a> · 8.23 seconds
+      <details>
+        <summary>Reveal the sample answer key</summary>
+        <ol>
+          <li><strong>The archer, “target.”</strong> Static replaced the middle <strong>/g/</strong>, the hard sound at the start of “go.” If “target” sounded whole, compare what you heard with the sound that was missing.</li>
+          <li><strong>The king, “goblet.”</strong> Static played over the final <strong>/t/</strong>. The recording still contains the speaker’s /t/ underneath the hiss.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section aria-labelledby="test">
+      <h2 id="test">What the test is</h2>
+      <p>You hear recordings that end in a target word. In some clips, static replaces one consonant. In others, the speaker says the whole word and the same kind of hiss plays over a consonant. After each clip, you report whether the last word sounded complete and where you heard the interruption.</p>
+      <p>You might know exactly which word the speaker meant and still hear a piece missing. Answer according to how the word sounded to you.</p>
+    </section>
+
+    <section aria-labelledby="purpose">
+      <h2 id="purpose">What the test demonstrates</h2>
+      <p>If a word sounds complete when the recording is missing a speech sound, you may be experiencing <strong>phonemic restoration</strong>. The surrounding sounds and the meaning of the sentence can help you hear the expected word across the interruption.</p>
+      <p>The Express results graph compares how often you heard a whole word when the consonant was removed and when it remained underneath the hiss. The answer table shows whether you also located the interruption. One run illustrates one listener’s experience. The full study varies the word’s context and the position of the edit across many more clips.</p>
+    </section>
+
+    <section aria-labelledby="setup">
+      <h2 id="setup">Run the test on your computer</h2>
+      <h3>Full browser study · about 10 minutes</h3>
+      <p><a href="experiment/">Start the full browser study</a> in Chrome with headphones. It includes six practice clips, 36 test clips, and four silent-gap checks. At the end, choose <strong>Finish</strong> to download your answers as a CSV.</p>
+
+      <h3>Run the browser study offline</h3>
+      <p><a href="https://github.com/omak-ops/phonemic-restoration-demo/archive/refs/heads/main.zip">Download the project ZIP</a> and extract it. With Python 3 installed, open a terminal in the extracted folder and run the command below. On Windows, use <code>py -3</code> in place of <code>python3</code>.</p>
+      <pre><code>python3 -m http.server 8000 --bind 127.0.0.1 --directory experiment</code></pre>
+      <p>Open <a href="http://127.0.0.1:8000/?list=1">the local study</a> in Chrome. Keep the terminal open during the test and press <strong>Ctrl+C</strong> there when you finish.</p>
+
+      <h3>Express classroom demo for Mac · about 3 minutes</h3>
+      <p>Express includes a visual tutorial, two practice clips, and seven test clips. One Mac and headphones are enough. An optional second display can show the sound edit after the participant submits both answers.</p>
+      <p>Extract the same project ZIP. Install Node.js LTS and the Apple Command Line Tools, then run these commands from the extracted folder. The first launch needs internet access.</p>
+      <pre><code>cd desktop
+npm ci
+npm start</code></pre>
+      <p>Enter an <strong>Express username</strong> and select <strong>Express demo · 3 min</strong>. <a href="https://github.com/omak-ops/phonemic-restoration-demo#run-the-express-desktop-app-on-a-mac">Mac setup and optional class display instructions</a></p>
+    </section>
+    <footer><a href="https://github.com/omak-ops/phonemic-restoration-demo">View the project on GitHub</a></footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,15 @@
+@import url('./answer-feedback.css');
+.express-report { text-align: left; font-family: inherit; margin: 1rem 0; }
+.express-report figure { margin: 0 0 1.1rem; padding: 1rem 1.2rem; color: #173c36; background: #eff5ef; border: 1px solid #c6d8cd; border-radius: .5rem; }
+.express-report figcaption, .express-report caption { font-weight: 650; font-size: 1.05rem; text-align: left; margin-bottom: .65rem; }
+.report-bar-row { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(3rem, 2fr) minmax(4rem, auto); align-items: center; gap: .8rem; margin: .4rem 0; font-size: .95rem; }
+.report-bar-row progress { width: 100%; height: .85rem; appearance: none; border: 0; }
+.report-bar-row progress::-webkit-progress-bar { background: #d4dfd8; border-radius: 1rem; }
+.report-bar-row progress::-webkit-progress-value { background: #286456; border-radius: 1rem; }
+.report-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.express-report small { display: block; color: #456058; margin: .65rem 0 0; font-size: .82rem; }
+.report-table-scroll { overflow-x: auto; }
+.express-report table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; line-height: 1.35; }
+.express-report th, .express-report td { padding: .45rem; border-bottom: 1px solid #d4ddd8; }
+.express-report thead th { color: #193e36; background: #e5eee8; vertical-align: bottom; }
+.express-report th[scope=rowgroup] { background: #f1f4f1; }

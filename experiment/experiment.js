@@ -94,25 +94,11 @@
   const allFiles = [M.soundcheck.file, ...M.practice.map((t) => t.file), ...M.catch.map((t) => t.file), ...main.map((t) => t.file)];
 
   // ---------------------------------------------------------- screens
-  const welcome = {
-    type: jsPsychHtmlButtonResponse,
-    stimulus: `<h2>Listening study</h2>
-      <p>You will hear short recordings of words and sentences and answer two quick questions after each one.
-      It takes about 10 minutes. Participation is voluntary; you can stop at any time.
-      Your answers are anonymous and are only used for a class project.
-      If you are under 18, please take part only if your teacher/parent has said it is OK.</p>
-      <p class="small">Questions: ${C.RESEARCHER || "the researcher"}</p>`,
-    choices: ["I agree, continue"],
-    data: { task: "consent" },
-  };
-
   const setup = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `<h3>Before we start</h3>
       <ul style="text-align:left">
         <li><b>Put on headphones or earbuds.</b> Please do not use laptop speakers.</li>
-        <li>Sit somewhere quiet.</li>
-        <li>On an iPhone, flip the <b>silent switch off</b> (otherwise you hear nothing).</li>
         <li>Each recording plays <b>once</b>, so listen carefully.</li>
       </ul>`,
     choices: ["My headphones are on"],
@@ -270,7 +256,8 @@
     const clips = expressCells.map(([context, position, type]) =>
       main.find(t => t.context === context && t.position === position && t.type === type));
     const demoWelcome = {
-      ...welcome,
+      type: jsPsychHtmlButtonResponse,
+      data: { task: "consent" },
       stimulus: `<h2>Express listening demo</h2>
         <p>Put on headphones. After a sound check, you’ll hear two practice recordings and ${clips.length} test recordings.
         Listen to the last word in each one.</p>
@@ -308,7 +295,7 @@
   }
 
   const timeline = expressDemo ? await expressTimeline() :
-    [welcome, setup, preload, soundcheck, instructions, practice, mainIntro, mainBlock, debrief_q, debrief];
+    [setup, preload, soundcheck, instructions, practice, mainIntro, mainBlock, debrief_q, debrief];
 
   if (SIMULATE) {
     window.__jsPsych = jsPsych;

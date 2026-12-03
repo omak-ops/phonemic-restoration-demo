@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+
 // Instrument only the test window. Audio still flows through the original output.
 async function measureAudio(page) {
   await page.addInitScript(() => {
@@ -35,7 +37,11 @@ async function measureAudio(page) {
 
 async function throughPractice(page) {
   const button = name => page.getByRole('button', {name, exact:true}).click();
-  await button('I agree, continue');
+  await page.getByRole('heading', {name: 'Before we start'}).waitFor();
+  assert.deepEqual(await page.getByRole('listitem').allTextContents(), [
+    'Put on headphones or earbuds. Please do not use laptop speakers.',
+    'Each recording plays once, so listen carefully.'
+  ]);
   await button('My headphones are on');
   const answer = await page.evaluate(() => window.MANIFEST.soundcheck.answer);
   await button(answer);

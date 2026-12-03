@@ -47,7 +47,6 @@ async function nativeKey(keyCode, modifiers) {
 }
 async function checkWindowControls() {
   await page.click('#practice');
-  await page.getByRole('button',{name:'I agree, continue'}).click();
   const setup = page.getByRole('button',{name:'My headphones are on'});
   await setup.waitFor();
   await app.evaluate(async ({BrowserWindow,Menu,app})=>{
@@ -226,7 +225,7 @@ async function run() {
   await page.selectOption('#list','12');
   await page.fill('#code','QA-abort');
   await page.click('[type=submit]');
-  await page.getByRole('button',{name:'I agree, continue'}).click();
+  await page.getByRole('button',{name:'My headphones are on'}).waitFor();
   await app.evaluate(({dialog})=>{
     globalThis.testConfirmations = 0;
     dialog.showMessageBoxSync=()=>{globalThis.testConfirmations++; return 0;};

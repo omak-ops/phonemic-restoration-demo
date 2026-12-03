@@ -13,14 +13,19 @@ for path in map(pathlib.Path, sys.argv[1:]):
         reader = csv.DictReader(handle)
         assert set(columns) <= set(reader.fieldnames), (path, reader.fieldnames)
         rows = list(reader)
-    assert len(rows) == 107
-    assert [int(r["trial_index"]) for r in rows] == list(range(107))
+    tasks = collections.Counter(r["task"] for r in rows)
+    # Older exports include the welcome screen. Each sound-check retry adds a pair.
+    assert rows[0]["task"] in {"setup", "consent"}
+    assert tasks["consent"] == int(rows[0]["task"] == "consent")
+    assert rows[tasks["consent"]]["task"] == "setup"
+    assert 1 <= tasks["soundcheck"] == tasks["soundcheck_feedback"] <= 3
+    assert len(rows) == 106 + tasks["consent"] + 2 * (tasks["soundcheck"] - 1)
+    assert [int(r["trial_index"]) for r in rows] == list(range(len(rows)))
     assert len({r["subject_id"] for r in rows}) == 1
     assert len({r["list"] for r in rows}) == 1
-    tasks = collections.Counter(r["task"] for r in rows)
     assert (tasks["complete_q"], tasks["location_q"], tasks["practice_feedback"]) == (46, 46, 6)
     phases = collections.Counter(r["phase"] for r in rows if r["task"] == "location_q")
     assert phases == {"main": 36, "practice": 6, "catch": 4}
     survey = next(r for r in rows if r["task"] == "debrief_survey")
     assert len(json.loads(survey["response"])) == 5
-print(f"Validated all frozen columns and 107 trials in {len(sys.argv) - 1} completed CSVs.")
+print(f"Validated the study columns, trial sequence, and all 46 response pairs in {len(sys.argv) - 1} completed CSVs.")

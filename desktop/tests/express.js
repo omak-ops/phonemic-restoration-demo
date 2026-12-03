@@ -87,6 +87,7 @@ module.exports = async function checkExpress(page, app) {
     for (let i=0; i<7; i++) {
       await answer(i===6 ? 'A sound was replaced' : 'Whole word was there',2000);
       assert.equal(await view.textContent('#stage'), previous);
+      assert(await view.locator('#recap').isHidden());
       await answer('Middle',2000);
       previous = 'Test ' + (i+1) + ' of 7';
       testOrder.push(await checkReveal(view,page,app,previous,i===6 ? 'A sound was replaced' : 'Whole word was there','Middle'));
@@ -98,6 +99,16 @@ module.exports = async function checkExpress(page, app) {
     assert.deepEqual(counts, lastReplaced ? ['3 of 4','3 of 3'] : ['4 of 4','2 of 3']);
     assert.equal(await page.locator('#current-report tbody tr').count(),9);
     const answers = await page.locator('#current-report tbody tr').allTextContents();
+    await view.getByRole('heading', {name:'Demo results', exact:true}).waitFor();
+    assert.deepEqual(await view.locator('#class-report .report-bar-row strong').allTextContents(), counts);
+    assert.deepEqual(await view.locator('#class-report tbody tr').allTextContents(), answers);
+    assert.equal(await view.textContent('#card .eyebrow'), 'Final clip');
+    assert(await view.locator('#wave').isVisible());
+    assert(await view.evaluate(() => {
+      const table = document.querySelector('#class-report table');
+      return document.documentElement.scrollWidth <= innerWidth &&
+        (innerWidth < 1000 || innerHeight < 680 || table.getBoundingClientRect().bottom <= innerHeight);
+    }), 'The projected recap is clipped.');
     const rendered = await page.locator('#current-report tbody tr').evaluateAll(rows => rows.map(row => {
       const cells = row.cells;
       return {condition:cells[2].textContent, heard:cells[3].firstChild.textContent,

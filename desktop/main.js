@@ -256,6 +256,10 @@ function handlers() {
   });
   handle('express-recap', study, () => {
     if (!run.attempt) throw new Error('No Express session is active.');
+    const { answers, testTotal } = run.attempt;
+    if (testTotal > 0 && answers.filter(a => a.phase === 'main').length === testTotal) {
+      projector.send('class-results', answers);
+    }
     return run.attempt;
   });
   // jsPsych does not await on_data_update. A synchronous acknowledgement guarantees
@@ -268,8 +272,7 @@ function handlers() {
       if (run.mode === 'express' && row.task === 'location_q') {
         const card = reveal(row);
         expressStore.append(run.attempt, row, card);
-        try { projector.onAnswer(card, run.attempt.testTotal); }
-        catch (error) { console.warn('Class display disconnected:', error.message); projector.close(); }
+        projector.onAnswer(card, run.attempt.testTotal);
       }
       event.returnValue = null;
     } catch (error) { event.returnValue = error.message; }

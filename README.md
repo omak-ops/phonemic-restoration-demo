@@ -73,4 +73,4 @@ The [hosted browser study](https://omak-ops.github.io/phonemic-restoration-demo/
 
 ### Show Express to a class
 
-Keep the participant’s window on the Mac. Connect a projector or iPad as an **extended display** in macOS Displays, then select that screen under **Class display**. For an iPad already connected with Sidecar, choose **Use connected iPad**. After the participant has answered both questions, the class sees the word, the affected sound, the static interval and both choices. [Apple’s Sidecar setup guide](https://support.apple.com/en-us/102597)
+Keep the participant’s window on the Mac. Connect a projector or iPad as an **extended display** in macOS Displays, then select that screen under **Class display**. For an iPad already connected with Sidecar, choose **Use connected iPad**. After the participant has answered both questions, the class sees the word, the affected sound, the static interval and both choices. At the end, both screens show the results graph and the color-coded answers in playback order. The class display keeps the username private. [Apple’s Sidecar setup guide](https://support.apple.com/en-us/102597)

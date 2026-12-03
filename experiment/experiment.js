@@ -263,7 +263,7 @@
         Listen to the last word in each one.</p>
         <p>Taking part is voluntary. You can stop at any time. After you answer both questions for a clip,
         your answers are saved on this Mac under your Express username.
-        ${classDisplay ? "After you answer both questions, the class display will show the word and both of your choices." : ""}
+        ${classDisplay ? "After you answer both questions, the class display will show the word and both of your choices. At the end, the class will see your results graph and answer table." : ""}
         If you are under 18, take part only if your teacher or parent has said it is OK.</p>`,
       choices: ["I agree · my headphones are on"]
     };

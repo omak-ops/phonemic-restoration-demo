@@ -1,4 +1,5 @@
 import { answerFeedback, showFeedback } from './answer-feedback.mjs';
+import { renderExpressReport } from './express-report.mjs';
 
 const $ = id => document.getElementById(id);
 const plot = $('wave');
@@ -68,3 +69,10 @@ window.classDisplay.onReveal(card => {
   draw();
 });
 new ResizeObserver(draw).observe(plot);
+
+window.classDisplay.onResults(answers => {
+  renderExpressReport($('class-report'), [{ answers }]);
+  $('card').querySelector('.eyebrow').textContent = 'Final clip';
+  $('recap').hidden = false;
+  document.body.classList.add('showing-results');
+});

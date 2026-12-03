@@ -75,11 +75,19 @@ class Projector {
     }
   }
 
+  send(channel, payload) {
+    if (!this.view) return;
+    try {
+      this.check();
+      this.view?.webContents.send(channel, payload);
+    } catch (error) {
+      console.warn('Class display disconnected:', error.message);
+      this.close();
+    }
+  }
+
   onAnswer(card, testTotal) {
-    if (!this.view) return;
-    this.check();
-    if (!this.view) return;
-    this.view.webContents.send('class-reveal', { ...card, testTotal, ordinal: ++this.counts[card.phase] });
+    this.send('class-reveal', { ...card, testTotal, ordinal: ++this.counts[card.phase] });
   }
 }
 

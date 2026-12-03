@@ -21,3 +21,34 @@ canvas { width:100%; height:clamp(58px,16vh,230px); display:block; margin:.7vh 0
 .choices p { font-size:1rem; margin-bottom:.6vh }
 .choices strong { font-size:clamp(20px,3.6vmin,62px); line-height:1.08; font-weight:650; letter-spacing:-.03em }
 @media(max-aspect-ratio:4/5) { .choices { grid-template-columns:1fr; gap:1.5vh } }
+
+/* Keep the last sound edit visible beside the graph while the class reads the answers. */
+.showing-results header { padding: .5rem 3vw; }
+.showing-results main {
+  width: min(94vw, 1600px); margin: auto; padding: .55rem 0;
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: .55rem 1.2rem;
+  grid-template-areas: "title title" "graph last" "answers answers";
+}
+.showing-results #recap, .showing-results #class-report { display: contents; }
+#results-title { grid-area: title; font-size: 1.9rem; letter-spacing: -.035em; }
+.showing-results #card { grid-area: last; min-width: 0; border-left: 1px solid var(--line); padding-left: 1rem; }
+.showing-results #word { display: inline; font-size: 1.55rem; margin: 0; }
+.showing-results #card .eyebrow { display: inline; margin-right: .5rem; font-size: .73rem; }
+.showing-results #truth { font-size: .87rem; line-height: 1.2; margin: .2rem 0; letter-spacing: normal; }
+.showing-results #card figure { margin: 0; padding: 0; border: 0; }
+.showing-results #card figcaption, .showing-results .axis { font-size: .72rem; }
+.showing-results canvas { height: 2rem; margin: .15rem 0; }
+.showing-results .choices { display: none; }
+#class-report figure { grid-area: graph; align-self: center; margin: 0; padding: .6rem .8rem; }
+#class-report figcaption { display: block; margin-bottom: .35rem; }
+#class-report .report-bar-row { grid-template-columns: minmax(8rem, 1.15fr) 1fr auto; font-size: .85rem; }
+#class-report small { margin-top: .4rem; }
+#class-report .report-table-scroll { grid-area: answers; }
+#class-report table { font-size: .85rem; line-height: 1.2; }
+#class-report caption { margin-bottom: .3rem; }
+#class-report th, #class-report td { padding: .22rem .4rem; }
+#class-report .answer-feedback { margin-top: .12em; padding: .08em .35em; }
+@media (max-width: 650px) {
+  .showing-results main { grid-template-columns: 1fr; grid-template-areas: "title" "graph" "last" "answers"; }
+  .showing-results #card { padding-left: 0; border-left: 0; }
+}

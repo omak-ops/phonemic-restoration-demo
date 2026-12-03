@@ -11,7 +11,8 @@ if (location.protocol === 'app:' && location.host === 'study') {
   });
 } else if (location.href === 'app://class/class.html') {
   contextBridge.exposeInMainWorld('classDisplay', {
-    onReveal: callback => ipcRenderer.on('class-reveal', (_event, card) => callback(card))
+    onReveal: callback => ipcRenderer.on('class-reveal', (_event, card) => callback(card)),
+    onResults: callback => ipcRenderer.on('class-results', (_event, answers) => callback(answers))
   });
 } else if (location.protocol === 'app:' && location.host === 'desk') {
   const actions = {
